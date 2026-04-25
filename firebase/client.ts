@@ -21,5 +21,9 @@ const firebaseConfig = {
 const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
 // const analytics = getAnalytics(app);
 
+// delete kar dena check ke baab start
+console.log("✅ FIREBASE INITIALIZED!"); // Ye line jaroor daalein
+// delete kar dena check ke baab end
+
 export const auth = getAuth(app);
 export const db = getFirestore(app);

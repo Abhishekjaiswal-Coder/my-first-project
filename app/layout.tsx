@@ -22,7 +22,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={cn("dark", "antialiased" , "pattern", monaSans.className, "font-sans", geist.variable )}>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-screen bg-background text-foreground flex flex-col">{children}</body>
     </html>
   );
 }

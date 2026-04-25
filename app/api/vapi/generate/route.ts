@@ -4,14 +4,14 @@ import { google } from "@ai-sdk/google";
 import { db } from "@/firebase/admin";
 import { getRandomInterviewCover } from "@/lib/utils";
 
-export async function GET() {
-    return Response.json({ success: true , data: 'THANK YOU!'}, {status:200 });
-}
-
 export async function POST(request: Request) {
+  // delete this one line agter fixing bug
+  console.log("PROJECT ID:", process.env.FIREBASE_PROJECT_ID);
   const { type, role, level, techstack, amount, userid } = await request.json();
+  // delete this one line also delete agter fixing bug
+  console.log("BODY:", type, role, level, techstack, amount, userid);
 
-  try{
+  try {
     const { text: questions } = await generateText({
       model: google("gemini-2.5-flash"),
       prompt: `Prepare questions for a job interview.
@@ -24,7 +24,7 @@ export async function POST(request: Request) {
         The questions are going to be read by a voice assistant so do not use "/" or "*" or any other special characters which might break the voice assistant.
         Return the questions formatted like this:
         ["Question 1", "Question 2", "Question 3"]
-        
+
         Thank you! <3
     `,
     });
@@ -40,16 +40,19 @@ export async function POST(request: Request) {
       coverImage: getRandomInterviewCover(),
       createdAt: new Date().toISOString(),
     };
-  
+
     await db.collection("interviews").add(interview);
 
     return Response.json({ success: true }, { status: 200 });
-
-  }
-  catch (error) {
+  } catch (error) {
     console.error("Error:", error);
     return Response.json({ success: false, error: error }, { status: 500 });
   }
-
-
 }
+
+// export async function GET() {
+//   return Response.json({ success: true, data: "Thank you!" }, { status: 200 });
+// }
+
+// model: google("gemini-2.5-flash")
+
